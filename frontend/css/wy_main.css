@@ -1,0 +1,206 @@
+/*
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+*/
+:root {
+  --wy_color_bg_top: #070b18;
+  --wy_color_bg_bottom: #101a33;
+  --wy_color_accent: #4f8cff;
+  --wy_color_accent_light: #7fd4ff;
+  --wy_color_text: #eef2f9;
+  --wy_color_text_dim: #9aa7bd;
+  --wy_color_line: rgba(120, 160, 255, 0.18);
+  --wy_color_card: rgba(255, 255, 255, 0.06);
+  --wy_radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  color: var(--wy_color_text);
+  background: radial-gradient(circle at 20% 0%, #15264d 0%, transparent 45%),
+    linear-gradient(160deg, var(--wy_color_bg_top), var(--wy_color_bg_bottom));
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wy_canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wy_page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 32px 32px;
+}
+
+.wy_header__eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--wy_color_accent_light);
+  opacity: 0.8;
+}
+
+.wy_header__title {
+  margin-top: 14px;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(120deg, #ffffff 20%, var(--wy_color_accent_light) 70%, var(--wy_color_accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wy_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.wy_meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--wy_color_text);
+  background: var(--wy_color_card);
+  border: 1px solid var(--wy_color_line);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.wy_meta__label {
+  font-size: 12px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_main {
+  flex: 1;
+  margin-top: 64px;
+}
+
+.wy_section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wy_section__title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.wy_section__desc {
+  font-size: 13px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.wy_card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--wy_color_card);
+  border: 1px solid var(--wy_color_line);
+  border-radius: var(--wy_radius);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wy_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(127, 212, 255, 0.55);
+  box-shadow: 0 16px 32px rgba(10, 30, 80, 0.35);
+}
+
+.wy_card__index {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--wy_color_accent_light);
+}
+
+.wy_card__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.wy_card__desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_card__arrow {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--wy_color_accent_light);
+}
+
+.wy_card--empty {
+  border-style: dashed;
+  border-color: rgba(154, 167, 189, 0.25);
+  cursor: default;
+}
+
+.wy_card--empty:hover {
+  transform: none;
+  border-color: rgba(154, 167, 189, 0.25);
+  box-shadow: none;
+}
+
+.wy_footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  font-size: 12px;
+  color: var(--wy_color_text_dim);
+  border-top: 1px solid var(--wy_color_line);
+}
+
+@media (max-width: 640px) {
+  .wy_page {
+    padding: 36px 18px 24px;
+  }
+
+  .wy_header__title {
+    font-size: 30px;
+  }
+
+  .wy_main {
+    margin-top: 40px;
+  }
+}

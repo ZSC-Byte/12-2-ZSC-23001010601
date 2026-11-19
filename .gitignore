@@ -1,0 +1,19 @@
+# 依赖
+node_modules/
+
+# 环境变量与数据库凭据
+.env
+backend/.env
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 工具生成的临时产物
+.screenshots/
+.trae-html-share-packages/
