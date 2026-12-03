@@ -123,6 +123,21 @@
     .zsc-sub-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--zsc-text); }
     .zsc-console-hint { font-size: 11.5px; color: var(--zsc-muted); margin-top: 10px; }
     .zsc-console-hint code { color: var(--zsc-cyan); }
+
+    /* 操作演示截图区 */
+    .zsc-demo { margin-top: 28px; padding: 24px; border-radius: 16px; background: var(--zsc-surface); border: 1px solid var(--zsc-border); }
+    .zsc-demo-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .zsc-demo-title { font-size: 17px; font-weight: 800; }
+    .zsc-demo-sub { font-size: 12px; color: var(--zsc-muted); }
+    .zsc-demo-grid { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .zsc-demo-grid { grid-template-columns: 1fr; } }
+    .zsc-demo-card { border: 1px solid var(--zsc-border); border-radius: 12px; overflow: hidden; background: var(--zsc-bg); transition: border-color .2s, transform .2s; }
+    .zsc-demo-card:hover { border-color: var(--zsc-cyan); transform: translateY(-2px); }
+    .zsc-demo-card a { display: block; line-height: 0; }
+    .zsc-demo-card img { width: 100%; height: auto; display: block; }
+    .zsc-demo-cap { padding: 12px 14px; line-height: 1.6; }
+    .zsc-demo-cap b { display: block; font-size: 13.5px; color: var(--zsc-text); margin-bottom: 3px; }
+    .zsc-demo-cap span { font-size: 12px; color: var(--zsc-muted); }
   </style>
 </head>
 <body>
@@ -226,6 +241,52 @@
       <audio id="zsc-asr-player" controls style="margin-top:12px;display:none;width:100%"></audio>
       <div class="zsc-result zsc-empty" id="zsc-asr-result">识别出的文字会显示在这里。</div>
       <div class="zsc-console-hint">调用的接口：<code>POST /api/asr</code></div>
+    </section>
+
+    <!-- 操作演示截图 -->
+    <section class="zsc-demo">
+      <div class="zsc-demo-head">
+        <div class="zsc-demo-title">操作演示截图（实际运行效果）</div>
+        <div class="zsc-demo-sub">页面地址：http://localhost:8601/llm-lab.html · 学号后三位 601 · 点击图片可查看大图</div>
+      </div>
+      <div class="zsc-demo-grid">
+        <div class="zsc-demo-card">
+          <a href="images/demo/zsc_demo_chat.png" target="_blank" rel="noopener">
+            <img src="images/demo/zsc_demo_chat.png" alt="AI客服多平台切换演示">
+          </a>
+          <div class="zsc-demo-cap">
+            <b>① AI 客服（多平台切换）</b>
+            <span>硅基流动 / 七牛下拉切换后照常对话：回答营业时间 10:00-22:00、招牌菜红烧肉/麻婆豆腐/宫保鸡丁。</span>
+          </div>
+        </div>
+        <div class="zsc-demo-card">
+          <a href="images/demo/zsc_demo_kb.png" target="_blank" rel="noopener">
+            <img src="images/demo/zsc_demo_kb.png" alt="知识库问答RAG演示">
+          </a>
+          <div class="zsc-demo-cap">
+            <b>② 知识库问答（RAG）</b>
+            <span>8 个知识库文件已入库，提问“会员有什么优惠活动”后返回充值赠送、会员日 8.8 折等答案，并列出命中的知识片段与相关度。</span>
+          </div>
+        </div>
+        <div class="zsc-demo-card">
+          <a href="images/demo/zsc_demo_vision.png" target="_blank" rel="noopener">
+            <img src="images/demo/zsc_demo_vision.png" alt="图像识别演示">
+          </a>
+          <div class="zsc-demo-cap">
+            <b>③ 图像识别</b>
+            <span>上传截图，由七牛多模态模型 qwen/qwen3.8-omni-flash 返回详细中文描述（页面布局、配色、文字内容）。</span>
+          </div>
+        </div>
+        <div class="zsc-demo-card">
+          <a href="images/demo/zsc_demo_asr.png" target="_blank" rel="noopener">
+            <img src="images/demo/zsc_demo_asr.png" alt="语音识别演示">
+          </a>
+          <div class="zsc-demo-cap">
+            <b>④ 语音识别</b>
+            <span>上传 mp3 音频，由七牛 qwen-audio-3.0-asr-flash 模型转写为完整中文文字，支持在线播放原始音频。</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
