@@ -1,0 +1,484 @@
+<!--
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 实践操作痕迹展示 · 学号后三位 601</title>
+  <style>
+    :root {
+      --zsc-bg: #0b0e14; --zsc-surface: #141822; --zsc-surface2: #1b2130; --zsc-border: #2a3142;
+      --zsc-text: #e8ebf2; --zsc-muted: #8b93a7; --zsc-green: #22c55e; --zsc-blue: #3b82f6;
+      --zsc-gold: #eab308; --zsc-red: #ef4444; --zsc-purple: #a855f7; --zsc-cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; color: var(--zsc-text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(59,130,246,.10), transparent 28%),
+                  radial-gradient(circle at 88% 92%, rgba(168,85,247,.10), transparent 30%),
+                  var(--zsc-bg);
+    }
+    .zsc-header {
+      padding: 20px 32px; border-bottom: 1px solid var(--zsc-border);
+      background: rgba(11,14,20,.86); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .zsc-header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .zsc-brand { display: flex; align-items: center; gap: 14px; }
+    .zsc-logo {
+      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 900; font-size: 18px; color: #0b0e14;
+      background: linear-gradient(135deg, var(--zsc-cyan), var(--zsc-purple));
+    }
+    .zsc-title { font-size: 20px; font-weight: 800; }
+    .zsc-title small { display: block; font-size: 11px; color: var(--zsc-muted); font-weight: 500; letter-spacing: 1.5px; margin-top: 3px; }
+    .zsc-back {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--zsc-border);
+      background: transparent; color: var(--zsc-muted); font-size: 13px; cursor: pointer;
+    }
+    .zsc-back:hover { color: var(--zsc-text); background: var(--zsc-surface); }
+
+    .zsc-api-bar {
+      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .zsc-api-chip {
+      font-size: 12px; color: var(--zsc-muted); background: var(--zsc-surface);
+      border: 1px solid var(--zsc-border); border-radius: 8px; padding: 6px 12px;
+      font-family: Consolas, monospace;
+    }
+    .zsc-api-chip b { color: var(--zsc-cyan); font-weight: 700; }
+
+    .zsc-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 18px 32px 0; max-width: 1180px; margin: 0 auto; }
+    .zsc-tab {
+      padding: 10px 18px; border-radius: 12px 12px 0 0; cursor: pointer; font-size: 14px;
+      border: 1px solid var(--zsc-border); border-bottom: none; color: var(--zsc-muted);
+      background: var(--zsc-surface);
+    }
+    .zsc-tab.zsc-active { color: #0b0e14; font-weight: 700; background: linear-gradient(135deg, var(--zsc-cyan), #67e8f9); }
+
+    .zsc-main { max-width: 1180px; margin: 0 auto; padding: 0 32px 40px; }
+    .zsc-panel { display: none; background: var(--zsc-surface); border: 1px solid var(--zsc-border); border-radius: 0 16px 16px 16px; padding: 24px; }
+    .zsc-panel.zsc-active { display: block; }
+
+    .zsc-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+    .zsc-field { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--zsc-muted); }
+    .zsc-field input[type="text"], .zsc-field select, .zsc-field input[type="file"] {
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--zsc-border);
+      background: var(--zsc-bg); color: var(--zsc-text); font-size: 13px; outline: none;
+    }
+    .zsc-field input[type="text"]:focus, .zsc-field select:focus { border-color: var(--zsc-cyan); }
+    .zsc-btn {
+      padding: 9px 20px; border-radius: 10px; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 700; color: #0b0e14; background: linear-gradient(135deg, var(--zsc-cyan), #67e8f9);
+    }
+    .zsc-btn:hover { filter: brightness(1.08); }
+    .zsc-btn:disabled { opacity: .5; cursor: not-allowed; }
+    .zsc-btn.zsc-ghost { background: transparent; border: 1px solid var(--zsc-border); color: var(--zsc-muted); font-weight: 500; }
+    .zsc-btn.zsc-danger { background: transparent; border: 1px solid var(--zsc-red); color: var(--zsc-red); font-weight: 500; }
+
+    .zsc-note { font-size: 12px; color: var(--zsc-muted); line-height: 1.7; }
+    .zsc-tip { padding: 10px 14px; border-radius: 10px; background: rgba(6,182,212,.08); border: 1px solid rgba(6,182,212,.28); font-size: 12.5px; color: #a5f3fc; margin-bottom: 16px; line-height: 1.7; }
+
+    /* 聊天区 */
+    .zsc-chat { height: 380px; overflow-y: auto; padding: 12px; border-radius: 12px; background: var(--zsc-bg); border: 1px solid var(--zsc-border); display: flex; flex-direction: column; gap: 12px; }
+    .zsc-msg { display: flex; gap: 10px; max-width: 86%; }
+    .zsc-msg.zsc-user { align-self: flex-end; flex-direction: row-reverse; }
+    .zsc-msg .zsc-avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+    .zsc-msg.zsc-user .zsc-avatar { background: linear-gradient(135deg, var(--zsc-blue), #8b5cf6); color: #fff; }
+    .zsc-msg.zsc-ai .zsc-avatar { background: linear-gradient(135deg, var(--zsc-gold), #fbbf24); color: #0b0e14; }
+    .zsc-bubble { padding: 10px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+    .zsc-msg.zsc-user .zsc-bubble { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-bottom-right-radius: 3px; }
+    .zsc-msg.zsc-ai .zsc-bubble { background: var(--zsc-surface2); border: 1px solid var(--zsc-border); border-bottom-left-radius: 3px; }
+    .zsc-msg.zsc-error .zsc-bubble { border-color: var(--zsc-red); color: #fca5a5; }
+    .zsc-thinking .zsc-bubble::after { content: '▍'; animation: zsc-blink 1s infinite; color: var(--zsc-cyan); }
+    @keyframes zsc-blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+    .zsc-input-row { display: flex; gap: 10px; margin-top: 12px; align-items: flex-end; }
+    .zsc-input-row textarea {
+      flex: 1; min-height: 50px; max-height: 140px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--zsc-border); background: var(--zsc-bg); color: var(--zsc-text);
+      font-size: 13.5px; resize: none; outline: none; font-family: inherit;
+    }
+    .zsc-input-row textarea:focus { border-color: var(--zsc-cyan); }
+
+    /* 文档列表 */
+    .zsc-doc-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .zsc-doc-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--zsc-bg); border: 1px solid var(--zsc-border); font-size: 13px; }
+    .zsc-doc-item .zsc-doc-name { font-weight: 600; }
+    .zsc-doc-item .zsc-doc-meta { color: var(--zsc-muted); font-size: 11.5px; margin-top: 2px; }
+    .zsc-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(34,197,94,.12); color: var(--zsc-green); border: 1px solid rgba(34,197,94,.3); }
+
+    /* 结果区 */
+    .zsc-result { margin-top: 14px; padding: 16px; border-radius: 12px; background: var(--zsc-bg); border: 1px solid var(--zsc-border); font-size: 13.5px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; min-height: 60px; color: var(--zsc-text); }
+    .zsc-result.zsc-empty { color: var(--zsc-muted); font-size: 12.5px; }
+    .zsc-sources { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .zsc-source { font-size: 12px; color: var(--zsc-muted); padding: 8px 12px; border-left: 3px solid var(--zsc-cyan); background: rgba(6,182,212,.06); border-radius: 0 8px 8px 0; }
+    .zsc-preview-img { max-width: 100%; max-height: 320px; border-radius: 10px; border: 1px solid var(--zsc-border); margin-top: 12px; display: none; }
+    .zsc-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .zsc-grid-2 { grid-template-columns: 1fr; } }
+    .zsc-sub-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--zsc-text); }
+    .zsc-console-hint { font-size: 11.5px; color: var(--zsc-muted); margin-top: 10px; }
+    .zsc-console-hint code { color: var(--zsc-cyan); }
+  </style>
+</head>
+<body>
+  <header class="zsc-header">
+    <div class="zsc-header-row">
+      <div class="zsc-brand">
+        <div class="zsc-logo">LLM</div>
+        <div class="zsc-title">LLM 实践操作痕迹展示
+          <small>AI 客服 · 知识库 RAG · 图像识别 · 语音识别</small>
+        </div>
+      </div>
+      <button class="zsc-back" onclick="location.href='index.html'">← 返回首页</button>
+    </div>
+    <div class="zsc-api-bar">
+      <span class="zsc-api-chip">接口服务：<b>http://localhost:8601/api</b></span>
+      <span class="zsc-api-chip">学号后三位：<b>601</b></span>
+      <span class="zsc-api-chip">页面地址：<b>http://localhost:8601/llm-lab.html</b></span>
+      <span class="zsc-api-chip">当前接口：<b id="zsc-cur-api">/api/chat</b></span>
+    </div>
+  </header>
+
+  <nav class="zsc-tabs">
+    <div class="zsc-tab zsc-active" data-tab="chat">① AI 客服（多平台切换）</div>
+    <div class="zsc-tab" data-tab="kb">② 知识库问答（RAG）</div>
+    <div class="zsc-tab" data-tab="vision">③ 图像识别</div>
+    <div class="zsc-tab" data-tab="asr">④ 语音识别</div>
+  </nav>
+
+  <main class="zsc-main">
+    <!-- ① AI 客服 -->
+    <section class="zsc-panel zsc-active" id="zsc-panel-chat">
+      <div class="zsc-tip">在同一页面切换「硅基流动 / 七牛」两个平台，对话照常进行。Key 只存在后端 <code>backend/.env</code>，前端不接触。</div>
+      <div class="zsc-row">
+        <label class="zsc-field">平台：
+          <select id="zsc-chat-provider"><option value="qiniu">七牛 AI</option><option value="siliconflow">SiliconFlow</option></select>
+        </label>
+        <label class="zsc-field">System：
+          <input type="text" id="zsc-chat-system" style="min-width:320px" value="你是中华美食街的在线客服，只回答营业时间（每日10:00-22:00）、招牌菜（红烧肉、麻婆豆腐、宫保鸡丁）、配送范围（北京市三环内免费配送，三环外需加价）三类问题。其他问题礼貌引导留言；若用户在追溯上文，请如实引用。">
+        </label>
+        <button class="zsc-btn zsc-ghost" id="zsc-chat-clear">清空对话</button>
+      </div>
+      <div class="zsc-chat" id="zsc-chat-box"></div>
+      <div class="zsc-input-row">
+        <textarea id="zsc-chat-input" rows="2" placeholder="例如：你们几点开门？（Enter 发送 / Shift+Enter 换行）"></textarea>
+        <button class="zsc-btn" id="zsc-chat-send">发送</button>
+      </div>
+      <div class="zsc-console-hint">按 F12 打开控制台，可看到 <code>POST /api/chat</code> 的请求参数与返回数据。</div>
+    </section>
+
+    <!-- ② 知识库 -->
+    <section class="zsc-panel" id="zsc-panel-kb">
+      <div class="zsc-tip">本地文件上传 → 后端解析 → 分块入 MySQL → 提问时检索最相关片段交给大模型（RAG）。支持 txt / md / doc / docx / pdf / ppt / pptx。</div>
+      <div class="zsc-grid-2">
+        <div>
+          <div class="zsc-sub-title">1. 知识库文件管理</div>
+          <div class="zsc-row">
+            <input type="file" id="zsc-kb-file" accept=".txt,.md,.doc,.docx,.pdf,.ppt,.pptx">
+            <button class="zsc-btn" id="zsc-kb-upload">上传并解析</button>
+          </div>
+          <div class="zsc-doc-list" id="zsc-kb-list"></div>
+          <div class="zsc-console-hint">调用的接口：<code>POST /api/knowledge/upload</code> · <code>GET /api/knowledge/list</code> · <code>DELETE /api/knowledge/:id</code></div>
+        </div>
+        <div>
+          <div class="zsc-sub-title">2. 基于知识库提问</div>
+          <div class="zsc-row">
+            <label class="zsc-field">平台：
+              <select id="zsc-kb-provider"><option value="qiniu">七牛 AI</option><option value="siliconflow">SiliconFlow</option></select>
+            </label>
+          </div>
+          <div class="zsc-input-row" style="margin-top:0">
+            <textarea id="zsc-kb-question" rows="2" placeholder="例如：你们的招牌菜有哪些？配送范围是哪里？"></textarea>
+            <button class="zsc-btn" id="zsc-kb-ask">提问</button>
+          </div>
+          <div class="zsc-result zsc-empty" id="zsc-kb-answer">回答会显示在这里，下方会列出命中的知识库片段。</div>
+          <div class="zsc-sources" id="zsc-kb-sources"></div>
+          <div class="zsc-console-hint">调用的接口：<code>POST /api/knowledge/ask</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 图像识别 -->
+    <section class="zsc-panel" id="zsc-panel-vision">
+      <div class="zsc-tip">上传图片，调用七牛多模态大模型返回图片描述。模型：<code>qwen/qwen3.8-omni-flash</code>（可通过 .env 的 VISION_MODEL 修改）。</div>
+      <div class="zsc-row">
+        <input type="file" id="zsc-vision-file" accept="image/*">
+        <input type="text" id="zsc-vision-question" style="min-width:300px" placeholder="可选：你想问图片的问题，默认描述整张图">
+        <button class="zsc-btn" id="zsc-vision-run">开始识别</button>
+      </div>
+      <img class="zsc-preview-img" id="zsc-vision-preview" alt="预览">
+      <div class="zsc-result zsc-empty" id="zsc-vision-result">识别结果会显示在这里。</div>
+      <div class="zsc-console-hint">调用的接口：<code>POST /api/vision</code></div>
+    </section>
+
+    <!-- ④ 语音识别 -->
+    <section class="zsc-panel" id="zsc-panel-asr">
+      <div class="zsc-tip">上传语音文件，调用七牛 <code>qwen-audio-3.0-asr-flash</code> 模型转写为文字（支持 wav / mp3 / m4a / webm 等）。</div>
+      <div class="zsc-row">
+        <input type="file" id="zsc-asr-file" accept="audio/*">
+        <button class="zsc-btn" id="zsc-asr-run">开始识别</button>
+      </div>
+      <audio id="zsc-asr-player" controls style="margin-top:12px;display:none;width:100%"></audio>
+      <div class="zsc-result zsc-empty" id="zsc-asr-result">识别出的文字会显示在这里。</div>
+      <div class="zsc-console-hint">调用的接口：<code>POST /api/asr</code></div>
+    </section>
+  </main>
+
+  <script>
+    /* 姓名：邹思成 | 学号：23001010601 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash */
+    const zsc_apiBase = '/api';
+    const zsc_curApi = document.getElementById('zsc-cur-api');
+    const zsc_$ = (id) => document.getElementById(id);
+
+    function zsc_setApi(path) { zsc_curApi.textContent = path; }
+
+    /* ---------- Tab 切换 ---------- */
+    document.querySelectorAll('.zsc-tab').forEach((zsc_tab) => {
+      zsc_tab.addEventListener('click', () => {
+        document.querySelectorAll('.zsc-tab').forEach((zsc_t) => zsc_t.classList.remove('zsc-active'));
+        document.querySelectorAll('.zsc-panel').forEach((zsc_p) => zsc_p.classList.remove('zsc-active'));
+        zsc_tab.classList.add('zsc-active');
+        zsc_$('zsc-panel-' + zsc_tab.dataset.tab).classList.add('zsc-active');
+        if (zsc_tab.dataset.tab === 'kb') zsc_loadKbList();
+      });
+    });
+
+    /* ---------- 通用：追加气泡 ---------- */
+    function zsc_appendMsg(role, content, isError) {
+      const zsc_box = zsc_$('zsc-chat-box');
+      const zsc_div = document.createElement('div');
+      zsc_div.className = 'zsc-msg zsc-' + role + (isError ? ' zsc-error' : '');
+      zsc_div.innerHTML = '<div class="zsc-avatar">' + (role === 'user' ? '我' : 'AI') + '</div><div class="zsc-bubble"></div>';
+      zsc_div.querySelector('.zsc-bubble').textContent = content;
+      zsc_box.appendChild(zsc_div);
+      zsc_box.scrollTop = zsc_box.scrollHeight;
+      return zsc_div;
+    }
+
+    /* ---------- ① AI 客服 ---------- */
+    let zsc_chatHistory = [];
+    let zsc_chatSending = false;
+
+    async function zsc_sendChat() {
+      if (zsc_chatSending) return;
+      const zsc_text = zsc_$('zsc-chat-input').value.trim();
+      if (!zsc_text) return;
+      zsc_$('zsc-chat-input').value = '';
+      zsc_appendMsg('user', zsc_text);
+      zsc_chatHistory.push({ role: 'user', content: zsc_text });
+
+      const zsc_thinking = zsc_appendMsg('ai', '');
+      zsc_thinking.classList.add('zsc-thinking');
+      zsc_chatSending = true;
+      zsc_$('zsc-chat-send').disabled = true;
+      zsc_setApi('/api/chat');
+
+      const zsc_payload = {
+        provider: zsc_$('zsc-chat-provider').value,
+        messages: zsc_chatHistory.slice(),
+        system: zsc_$('zsc-chat-system').value.trim()
+      };
+      console.log('[AI客服] 发送给后端：', zsc_payload);
+      try {
+        const zsc_res = await fetch(zsc_apiBase + '/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(zsc_payload)
+        });
+        const zsc_json = await zsc_res.json();
+        console.log('[AI客服] 后端返回：', zsc_json);
+        zsc_thinking.remove();
+        if (zsc_json.code === 0) {
+          const zsc_reply = zsc_json.data.wy_reply || '';
+          zsc_appendMsg('ai', zsc_reply);
+          zsc_chatHistory.push({ role: 'assistant', content: zsc_reply });
+        } else {
+          zsc_appendMsg('ai', '⚠️ ' + zsc_json.msg, true);
+        }
+      } catch (zsc_err) {
+        zsc_thinking.remove();
+        zsc_appendMsg('ai', '⚠️ 请求失败：' + zsc_err.message, true);
+        console.error('[AI客服] 异常：', zsc_err);
+      }
+      zsc_chatSending = false;
+      zsc_$('zsc-chat-send').disabled = false;
+      zsc_$('zsc-chat-input').focus();
+    }
+
+    zsc_$('zsc-chat-send').addEventListener('click', zsc_sendChat);
+    zsc_$('zsc-chat-input').addEventListener('keydown', (zsc_e) => {
+      if (zsc_e.key === 'Enter' && !zsc_e.shiftKey) { zsc_e.preventDefault(); zsc_sendChat(); }
+    });
+    zsc_$('zsc-chat-clear').addEventListener('click', () => {
+      zsc_chatHistory = [];
+      zsc_$('zsc-chat-box').innerHTML = '';
+    });
+
+    /* ---------- ② 知识库 ---------- */
+    async function zsc_loadKbList() {
+      zsc_setApi('/api/knowledge/list');
+      try {
+        const zsc_res = await fetch(zsc_apiBase + '/knowledge/list');
+        const zsc_json = await zsc_res.json();
+        console.log('[知识库] 列表：', zsc_json);
+        const zsc_list = zsc_$('zsc-kb-list');
+        if (zsc_json.code !== 0) { zsc_list.innerHTML = '<div class="zsc-note">加载失败：' + zsc_json.msg + '</div>'; return; }
+        const zsc_docs = zsc_json.data.zsc_docs || [];
+        if (!zsc_docs.length) { zsc_list.innerHTML = '<div class="zsc-note">暂无文档，请先上传知识库文件。</div>'; return; }
+        zsc_list.innerHTML = zsc_docs.map((zsc_d) =>
+          '<div class="zsc-doc-item">' +
+            '<div><div class="zsc-doc-name">' + zsc_d.zsc_name + '</div>' +
+            '<div class="zsc-doc-meta">' + (zsc_d.zsc_ext || '') + ' · ' + (zsc_d.zsc_size / 1024).toFixed(1) + ' KB · ' + zsc_d.zsc_chunk_count + ' 个分块</div></div>' +
+            '<div style="display:flex;gap:8px;align-items:center"><span class="zsc-badge">已入库</span>' +
+            '<button class="zsc-btn zsc-danger" data-del="' + zsc_d.zsc_id + '">删除</button></div>' +
+          '</div>'
+        ).join('');
+        zsc_list.querySelectorAll('button[data-del]').forEach((zsc_b) => {
+          zsc_b.addEventListener('click', () => zsc_deleteDoc(zsc_b.dataset.del));
+        });
+      } catch (zsc_err) {
+        console.error('[知识库] 列表异常：', zsc_err);
+      }
+    }
+
+    async function zsc_deleteDoc(zsc_id) {
+      if (!confirm('确认删除该知识库文档？')) return;
+      zsc_setApi('/api/knowledge/' + zsc_id);
+      try {
+        const zsc_res = await fetch(zsc_apiBase + '/knowledge/' + zsc_id, { method: 'DELETE' });
+        const zsc_json = await zsc_res.json();
+        console.log('[知识库] 删除：', zsc_json);
+        zsc_loadKbList();
+      } catch (zsc_err) { console.error('[知识库] 删除异常：', zsc_err); }
+    }
+
+    zsc_$('zsc-kb-upload').addEventListener('click', async () => {
+      const zsc_file = zsc_$('zsc-kb-file').files[0];
+      if (!zsc_file) { alert('请先选择文件'); return; }
+      const zsc_fd = new FormData();
+      zsc_fd.append('file', zsc_file);
+      zsc_setApi('/api/knowledge/upload');
+      console.log('[知识库] 上传文件：', zsc_file.name, zsc_file.size + ' bytes');
+      const zsc_btn = zsc_$('zsc-kb-upload');
+      zsc_btn.disabled = true; zsc_btn.textContent = '解析中…';
+      try {
+        const zsc_res = await fetch(zsc_apiBase + '/knowledge/upload', { method: 'POST', body: zsc_fd });
+        const zsc_json = await zsc_res.json();
+        console.log('[知识库] 上传返回：', zsc_json);
+        alert(zsc_json.code === 0 ? ('上传成功：' + zsc_json.data.zsc_chunk_count + ' 个分块') : ('上传失败：' + zsc_json.msg));
+        zsc_$('zsc-kb-file').value = '';
+        zsc_loadKbList();
+      } catch (zsc_err) {
+        console.error('[知识库] 上传异常：', zsc_err);
+        alert('上传失败：' + zsc_err.message);
+      }
+      zsc_btn.disabled = false; zsc_btn.textContent = '上传并解析';
+    });
+
+    zsc_$('zsc-kb-ask').addEventListener('click', async () => {
+      const zsc_q = zsc_$('zsc-kb-question').value.trim();
+      if (!zsc_q) { alert('请输入问题'); return; }
+      const zsc_answer = zsc_$('zsc-kb-answer');
+      const zsc_sources = zsc_$('zsc-kb-sources');
+      zsc_answer.classList.remove('zsc-empty');
+      zsc_answer.textContent = '正在检索知识库并思考…';
+      zsc_sources.innerHTML = '';
+      zsc_setApi('/api/knowledge/ask');
+      const zsc_payload = { zsc_question: zsc_q, zsc_provider: zsc_$('zsc-kb-provider').value };
+      console.log('[知识库] 提问：', zsc_payload);
+      try {
+        const zsc_res = await fetch(zsc_apiBase + '/knowledge/ask', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(zsc_payload)
+        });
+        const zsc_json = await zsc_res.json();
+        console.log('[知识库] 问答返回：', zsc_json);
+        if (zsc_json.code === 0) {
+          zsc_answer.textContent = zsc_json.data.zsc_answer;
+          const zsc_src = zsc_json.data.zsc_sources || [];
+          zsc_sources.innerHTML = zsc_src.map((zsc_s, zsc_i) =>
+            '<div class="zsc-source">命中片段 ' + (zsc_i + 1) + '｜来源：' + zsc_s.zsc_doc + ' 第' + zsc_s.zsc_seq + '块（相关度 ' + zsc_s.zsc_score + '）<br>' + zsc_s.zsc_snippet + '…</div>'
+          ).join('');
+        } else {
+          zsc_answer.textContent = '⚠️ ' + zsc_json.msg;
+        }
+      } catch (zsc_err) {
+        console.error('[知识库] 问答异常：', zsc_err);
+        zsc_answer.textContent = '⚠️ 请求失败：' + zsc_err.message;
+      }
+    });
+
+    /* ---------- ③ 图像识别 ---------- */
+    zsc_$('zsc-vision-file').addEventListener('change', () => {
+      const zsc_f = zsc_$('zsc-vision-file').files[0];
+      const zsc_img = zsc_$('zsc-vision-preview');
+      if (zsc_f) { zsc_img.src = URL.createObjectURL(zsc_f); zsc_img.style.display = 'block'; }
+      else { zsc_img.style.display = 'none'; }
+    });
+
+    zsc_$('zsc-vision-run').addEventListener('click', async () => {
+      const zsc_f = zsc_$('zsc-vision-file').files[0];
+      if (!zsc_f) { alert('请先选择图片'); return; }
+      const zsc_fd = new FormData();
+      zsc_fd.append('file', zsc_f);
+      const zsc_q = zsc_$('zsc-vision-question').value.trim();
+      if (zsc_q) zsc_fd.append('zsc_question', zsc_q);
+      const zsc_out = zsc_$('zsc-vision-result');
+      zsc_out.classList.remove('zsc-empty');
+      zsc_out.textContent = '正在识别图片…';
+      zsc_setApi('/api/vision');
+      console.log('[图像识别] 上传图片：', zsc_f.name, zsc_f.size + ' bytes', '问题：', zsc_q || '(默认描述)');
+      const zsc_btn = zsc_$('zsc-vision-run');
+      zsc_btn.disabled = true; zsc_btn.textContent = '识别中…';
+      try {
+        const zsc_res = await fetch(zsc_apiBase + '/vision', { method: 'POST', body: zsc_fd });
+        const zsc_json = await zsc_res.json();
+        console.log('[图像识别] 返回：', zsc_json);
+        zsc_out.textContent = zsc_json.code === 0 ? zsc_json.data.zsc_description : ('⚠️ ' + zsc_json.msg);
+      } catch (zsc_err) {
+        console.error('[图像识别] 异常：', zsc_err);
+        zsc_out.textContent = '⚠️ 请求失败：' + zsc_err.message;
+      }
+      zsc_btn.disabled = false; zsc_btn.textContent = '开始识别';
+    });
+
+    /* ---------- ④ 语音识别 ---------- */
+    zsc_$('zsc-asr-file').addEventListener('change', () => {
+      const zsc_f = zsc_$('zsc-asr-file').files[0];
+      const zsc_p = zsc_$('zsc-asr-player');
+      if (zsc_f) { zsc_p.src = URL.createObjectURL(zsc_f); zsc_p.style.display = 'block'; }
+      else { zsc_p.style.display = 'none'; }
+    });
+
+    zsc_$('zsc-asr-run').addEventListener('click', async () => {
+      const zsc_f = zsc_$('zsc-asr-file').files[0];
+      if (!zsc_f) { alert('请先选择音频文件'); return; }
+      const zsc_fd = new FormData();
+      zsc_fd.append('file', zsc_f);
+      const zsc_out = zsc_$('zsc-asr-result');
+      zsc_out.classList.remove('zsc-empty');
+      zsc_out.textContent = '正在识别语音…';
+      zsc_setApi('/api/asr');
+      console.log('[语音识别] 上传音频：', zsc_f.name, zsc_f.size + ' bytes');
+      const zsc_btn = zsc_$('zsc-asr-run');
+      zsc_btn.disabled = true; zsc_btn.textContent = '识别中…';
+      try {
+        const zsc_res = await fetch(zsc_apiBase + '/asr', { method: 'POST', body: zsc_fd });
+        const zsc_json = await zsc_res.json();
+        console.log('[语音识别] 返回：', zsc_json);
+        zsc_out.textContent = zsc_json.code === 0 ? ('识别文字：' + (zsc_json.data.zsc_text || '（空）')) : ('⚠️ ' + zsc_json.msg);
+      } catch (zsc_err) {
+        console.error('[语音识别] 异常：', zsc_err);
+        zsc_out.textContent = '⚠️ 请求失败：' + zsc_err.message;
+      }
+      zsc_btn.disabled = false; zsc_btn.textContent = '开始识别';
+    });
+
+    zsc_setApi('/api/chat');
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/*
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+*/
+.wy_back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--wy_color_accent_light);
+  text-decoration: none;
+}
+
+.wy_back:hover {
+  text-decoration: underline;
+}
+
+.wy_api {
+  padding: 20px 22px;
+  background: var(--wy_color_card);
+  border: 1px solid var(--wy_color_line);
+  border-radius: var(--wy_radius);
+  backdrop-filter: blur(10px);
+}
+
+.wy_api__label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_api__link {
+  display: inline-block;
+  margin: 10px 0 8px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  color: var(--wy_color_accent_light);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.wy_api__link:hover {
+  text-decoration: underline;
+}
+
+.wy_api__hint {
+  font-size: 12px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_section {
+  margin-top: 36px;
+}
+
+.wy_gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.wy_photo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--wy_color_card);
+  border: 1px solid var(--wy_color_line);
+  border-radius: var(--wy_radius);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wy_photo:hover {
+  transform: translateY(-4px);
+  border-color: rgba(127, 212, 255, 0.5);
+  box-shadow: 0 18px 36px rgba(10, 30, 80, 0.4);
+}
+
+.wy_photo__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(140deg, #14213d, #1b2c52);
+}
+
+.wy_photo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.wy_photo:hover .wy_photo__img {
+  transform: scale(1.05);
+}
+
+.wy_photo__tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(8, 16, 34, 0.65);
+  border: 1px solid rgba(127, 212, 255, 0.45);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.wy_photo__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.wy_photo__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.wy_photo__summary {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_photo__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--wy_color_text_dim);
+  border-top: 1px solid rgba(120, 160, 255, 0.12);
+}
+
+.wy_empty {
+  grid-column: 1 / -1;
+  padding: 28px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--wy_color_text_dim);
+  border: 1px dashed var(--wy_color_line);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .wy_gallery {
+    grid-template-columns: 1fr;
+  }
+}

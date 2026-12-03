@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 - 课程作业系统</title>
+  <link rel="stylesheet" href="css/wy_main.css">
+  <link rel="stylesheet" href="css/wy_database.css">
+</head>
+<body>
+  <div class="wy_page">
+    <header class="wy_header">
+      <p class="wy_header__eyebrow">MYSQL CONNECTION</p>
+      <h1 class="wy_header__title">数据库连接</h1>
+      <ul class="wy_meta">
+        <li class="wy_meta__item"><span class="wy_meta__label">姓名</span>邹思成</li>
+        <li class="wy_meta__item"><span class="wy_meta__label">学号</span>23001010601</li>
+      </ul>
+    </header>
+
+    <main class="wy_main">
+      <a class="wy_back" href="index.html">← 返回首页</a>
+
+      <section class="wy_card wy_form_card">
+        <h2 class="wy_card__title">连接信息</h2>
+        <p class="wy_card__desc">输入 MySQL 用户名与密码，点击按钮测试连接是否成功</p>
+
+        <form id="wy_db_form" class="wy_form">
+          <label class="wy_field">
+            <span class="wy_field__label">用户名</span>
+            <input id="wy_user" class="wy_input" type="text" value="root" autocomplete="username" required>
+          </label>
+
+          <label class="wy_field">
+            <span class="wy_field__label">密码</span>
+            <input id="wy_password" class="wy_input" type="password" value="xxxx" autocomplete="current-password">
+          </label>
+
+          <label class="wy_field">
+            <span class="wy_field__label">数据库名（可选）</span>
+            <input id="wy_database" class="wy_input" type="text" placeholder="例如 wy_db" autocomplete="off">
+          </label>
+
+          <button id="wy_submit" class="wy_btn" type="submit">测试连接</button>
+        </form>
+
+        <div id="wy_result" class="wy_result" hidden></div>
+      </section>
+    </main>
+
+    <footer class="wy_footer">
+      <p>邹思成 · 23001010601 · Node.js + Express + MySQL</p>
+    </footer>
+  </div>
+
+  <script src="js/wy_database.js"></script>
+</body>
+</html>

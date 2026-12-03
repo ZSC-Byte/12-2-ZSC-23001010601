@@ -1,0 +1,115 @@
+/*
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+*/
+.wy_back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--wy_color_accent_light);
+  text-decoration: none;
+}
+
+.wy_back:hover {
+  text-decoration: underline;
+}
+
+.wy_form_card {
+  max-width: 560px;
+}
+
+.wy_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.wy_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wy_field__label {
+  font-size: 13px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_input {
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--wy_color_text);
+  background: rgba(10, 18, 36, 0.6);
+  border: 1px solid var(--wy_color_line);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wy_input:focus {
+  border-color: rgba(127, 212, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.18);
+}
+
+.wy_btn {
+  align-self: flex-start;
+  padding: 11px 24px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(120deg, var(--wy_color_accent), #6fb3ff);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.wy_btn:hover {
+  opacity: 0.92;
+}
+
+.wy_btn:active {
+  transform: translateY(1px);
+}
+
+.wy_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wy_result {
+  margin-top: 22px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  word-break: break-all;
+}
+
+.wy_result--ok {
+  color: #b7f7cd;
+  background: rgba(35, 134, 84, 0.22);
+  border-color: rgba(80, 200, 130, 0.45);
+}
+
+.wy_result--error {
+  color: #ffc9c9;
+  background: rgba(160, 45, 45, 0.22);
+  border-color: rgba(255, 120, 120, 0.45);
+}
+
+.wy_result__title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wy_result__item {
+  display: block;
+  font-size: 13px;
+  opacity: 0.9;
+}

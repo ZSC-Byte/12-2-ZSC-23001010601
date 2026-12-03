@@ -1,0 +1,135 @@
+/*
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+*/
+.wy_back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--wy_color_accent_light);
+  text-decoration: none;
+}
+
+.wy_back:hover {
+  text-decoration: underline;
+}
+
+.wy_api {
+  padding: 20px 22px;
+  background: var(--wy_color_card);
+  border: 1px solid var(--wy_color_line);
+  border-radius: var(--wy_radius);
+  backdrop-filter: blur(10px);
+}
+
+.wy_api__label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_api__link {
+  display: inline-block;
+  margin: 10px 0 8px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  color: var(--wy_color_accent_light);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.wy_api__link:hover {
+  text-decoration: underline;
+}
+
+.wy_api__hint {
+  font-size: 12px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_section {
+  margin-top: 36px;
+}
+
+.wy_news_list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.wy_news {
+  padding: 20px 22px;
+  background: var(--wy_color_card);
+  border: 1px solid var(--wy_color_line);
+  border-left: 3px solid rgba(127, 212, 255, 0.6);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.wy_news:hover {
+  transform: translateX(4px);
+  border-color: rgba(127, 212, 255, 0.5);
+}
+
+.wy_news__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wy_news__tag {
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--wy_color_accent_light);
+  background: rgba(79, 140, 255, 0.16);
+  border: 1px solid rgba(127, 212, 255, 0.3);
+  border-radius: 999px;
+}
+
+.wy_news__title {
+  flex: 1;
+  min-width: 200px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.wy_news__summary {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_news__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--wy_color_text_dim);
+}
+
+.wy_news__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wy_empty {
+  padding: 28px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--wy_color_text_dim);
+  border: 1px dashed var(--wy_color_line);
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .wy_news__title {
+    font-size: 16px;
+  }
+}

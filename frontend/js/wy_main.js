@@ -11,6 +11,31 @@
       wy_title: '首页',
       wy_desc: '项目入口，展示项目信息与全部页面导航',
       wy_url: 'index.html'
+    },
+    {
+      wy_title: '数据库连接',
+      wy_desc: '输入 MySQL 用户名与密码，测试数据库能否成功连接',
+      wy_url: 'database.html'
+    },
+    {
+      wy_title: '科技新闻',
+      wy_desc: '从数据库读取科技新闻，展示后端接口地址与新闻列表',
+      wy_url: 'news.html'
+    },
+    {
+      wy_title: '科技图文',
+      wy_desc: '图片与文字组合的科技图文列表，数据来自 wy_gallery 表',
+      wy_url: 'gallery.html'
+    },
+    {
+      wy_title: '在线客服',
+      wy_desc: '硅基流动 / 七牛双平台热切换，中华美食街客服人设，支持多轮对话',
+      wy_url: 'chat.html'
+    },
+    {
+      wy_title: 'LLM 实践操作痕迹展示',
+      wy_desc: 'AI 客服多平台切换、知识库问答（RAG）、图像识别、语音识别',
+      wy_url: 'llm-lab.html'
     }
   ];
 

@@ -1,0 +1,320 @@
+<!--
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线客服 · 中华美食街 · 课程作业系统</title>
+  <style>
+    :root {
+      --zsc-bg: #0f1115; --zsc-surface: #171a21; --zsc-border: #2a2e3a;
+      --zsc-text: #e6e8ee; --zsc-muted: #8a90a0;
+      --zsc-green: #22c55e; --zsc-green-dim: #16a34a;
+      --zsc-blue: #3b82f6; --zsc-orange: #f97316;
+      --zsc-red: #ef4444; --zsc-gold: #eab308;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; color: var(--zsc-text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(234, 179, 8, 0.10), transparent 30%),
+                  radial-gradient(circle at 80% 90%, rgba(239, 68, 68, 0.08), transparent 30%),
+                  var(--zsc-bg);
+      display: flex; flex-direction: column;
+    }
+    header.zsc-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 32px; border-bottom: 1px solid var(--zsc-border);
+      background: rgba(15, 17, 21, 0.85); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 10;
+    }
+    header.zsc-header .zsc-brand { display: flex; align-items: center; gap: 12px; }
+    header.zsc-header .zsc-logo {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: grid; place-items: center;
+      color: #0f1115; font-weight: 900; font-size: 20px;
+      background: linear-gradient(135deg, var(--zsc-gold), var(--zsc-red));
+    }
+    header.zsc-header .zsc-title { font-size: 18px; font-weight: 700; }
+    header.zsc-header .zsc-title small {
+      display: block; color: var(--zsc-muted); font-size: 11px; font-weight: 500; letter-spacing: 1px;
+    }
+    header.zsc-header .zsc-back {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--zsc-border);
+      background: transparent; color: var(--zsc-muted); font-size: 13px; cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+    header.zsc-header .zsc-back:hover { color: var(--zsc-text); background: var(--zsc-surface); }
+
+    main.zsc-main {
+      flex: 1; display: flex; flex-direction: column;
+      max-width: 960px; width: 100%; margin: 0 auto; padding: 24px 24px 0;
+    }
+
+    .zsc-config {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      padding: 14px 18px; margin-bottom: 20px;
+      border-radius: 14px; background: var(--zsc-surface); border: 1px solid var(--zsc-border);
+    }
+    .zsc-config label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--zsc-muted); }
+    .zsc-config select, .zsc-config input[type="text"] {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--zsc-border);
+      background: var(--zsc-bg); color: var(--zsc-text); font-size: 13px; outline: none;
+    }
+    .zsc-config select:focus, .zsc-config input:focus { border-color: var(--zsc-gold); }
+    .zsc-config .zsc-system { flex: 1; min-width: 260px; }
+    .zsc-config .zsc-system-tag {
+      display: inline-block; font-size: 11px; color: var(--zsc-gold);
+      padding: 2px 8px; border-radius: 999px; border: 1px solid var(--zsc-gold);
+      margin-left: 6px;
+    }
+    .zsc-config button.zsc-clear {
+      padding: 6px 14px; border-radius: 8px; border: 1px solid var(--zsc-orange);
+      background: transparent; color: var(--zsc-orange); font-size: 12px; cursor: pointer;
+      transition: background .2s;
+    }
+    .zsc-config button.zsc-clear:hover { background: rgba(249, 115, 22, 0.1); }
+
+    .zsc-chat {
+      flex: 1; overflow-y: auto; padding: 8px 4px;
+      display: flex; flex-direction: column; gap: 16px;
+      min-height: 400px; max-height: 60vh;
+    }
+    .zsc-chat::-webkit-scrollbar { width: 6px; }
+    .zsc-chat::-webkit-scrollbar-thumb { background: var(--zsc-border); border-radius: 3px; }
+
+    .zsc-welcome { text-align: center; padding: 40px 24px; color: var(--zsc-muted); }
+    .zsc-welcome .zsc-welcome-title {
+      font-size: 22px; color: var(--zsc-text); margin-bottom: 12px; font-weight: 700;
+    }
+    .zsc-welcome .zsc-welcome-title .zsc-badge {
+      display: inline-block; font-size: 12px; color: #0f1115; background: var(--zsc-gold);
+      padding: 2px 10px; border-radius: 999px; margin-left: 10px; vertical-align: middle;
+    }
+    .zsc-welcome p { font-size: 14px; line-height: 1.8; }
+    .zsc-welcome .zsc-tips { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .zsc-welcome .zsc-tips span {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--zsc-border);
+      font-size: 12px; cursor: pointer; transition: border-color .2s, color .2s;
+    }
+    .zsc-welcome .zsc-tips span:hover { border-color: var(--zsc-gold); color: var(--zsc-gold); }
+
+    .zsc-msg { display: flex; gap: 12px; max-width: 85%; }
+    .zsc-msg.zsc-user { align-self: flex-end; flex-direction: row-reverse; }
+    .zsc-msg.zsc-ai { align-self: flex-start; }
+    .zsc-msg .zsc-avatar {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 14px; font-weight: 700;
+    }
+    .zsc-msg.zsc-user .zsc-avatar { background: linear-gradient(135deg, var(--zsc-blue), #8b5cf6); color: #fff; }
+    .zsc-msg.zsc-ai .zsc-avatar { background: linear-gradient(135deg, var(--zsc-gold), #fbbf24); color: #0f1115; }
+    .zsc-msg .zsc-bubble {
+      padding: 12px 16px; border-radius: 14px; font-size: 14px; line-height: 1.7;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .zsc-msg.zsc-user .zsc-bubble {
+      background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .zsc-msg.zsc-ai .zsc-bubble {
+      background: var(--zsc-surface); border: 1px solid var(--zsc-border);
+      color: var(--zsc-text); border-bottom-left-radius: 4px;
+    }
+    .zsc-msg.zsc-ai.zsc-thinking .zsc-bubble::after {
+      content: '▍'; animation: zsc-blink 1s infinite; color: var(--zsc-gold);
+    }
+    @keyframes zsc-blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+    .zsc-msg.zsc-error .zsc-bubble { border-color: var(--zsc-red); color: var(--zsc-red); }
+
+    .zsc-input-bar { padding: 16px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+    .zsc-input-row { display: flex; gap: 10px; align-items: flex-end; }
+    textarea.zsc-input {
+      flex: 1; min-height: 54px; max-height: 180px;
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--zsc-border);
+      background: var(--zsc-surface); color: var(--zsc-text); font-size: 14px;
+      resize: none; outline: none; font-family: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    textarea.zsc-input:focus { border-color: var(--zsc-gold); box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.15); }
+    textarea.zsc-input:disabled { opacity: 0.5; }
+    button.zsc-send {
+      height: 54px; padding: 0 24px; border-radius: 14px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 700; color: #0f1115;
+      background: linear-gradient(135deg, var(--zsc-gold), #fbbf24);
+      transition: transform .15s, opacity .15s;
+    }
+    button.zsc-send:hover { transform: translateY(-1px); }
+    button.zsc-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .zsc-hint { font-size: 11px; color: var(--zsc-muted); text-align: right; }
+    .zsc-provider-label { font-size: 12px; color: var(--zsc-gold); }
+  </style>
+</head>
+<body>
+  <header class="zsc-header">
+    <div class="zsc-brand">
+      <div class="zsc-logo">食</div>
+      <div>
+        <div class="zsc-title">中华美食街 · 在线客服 <small id="zsc-provider-tag">PROVIDER: —</small></div>
+      </div>
+    </div>
+    <button class="zsc-back" onclick="location.href='index.html'">← 返回首页</button>
+  </header>
+
+  <main class="zsc-main">
+    <div class="zsc-config">
+      <label>Provider：
+        <select id="zsc-provider"><option value="siliconflow">加载中…</option></select>
+      </label>
+      <label>System：
+        <input type="text" class="zsc-system" id="zsc-system" value="你是中华美食街的在线客服，只回答营业时间（每日10:00-22:00）、招牌菜（红烧肉、麻婆豆腐、宫保鸡丁）、配送范围（北京市三环内免费配送，三环外需加价）三类问题。问到其他内容时礼貌引导留言：这个问题我暂时答不上来，留下联系方式我让值班同事稍后联系您~ 但如果用户是在追溯之前的对话内容（如'我刚才问了什么'、'你之前说的价格是多少'等），请如实引用上文回答，不要引导留言。">
+        <span class="zsc-system-tag">美食街客服人设</span>
+      </label>
+      <button class="zsc-clear" id="zsc-clear" title="清空对话">清空对话</button>
+    </div>
+
+    <section class="zsc-chat" id="zsc-chat">
+      <div class="zsc-welcome" id="zsc-welcome">
+        <div class="zsc-welcome-title">你好，我是美食街客服小助手 🥟<span class="zsc-badge">中华美食街</span></div>
+        <p>我可以帮你查询营业时间、招牌菜、配送范围。<br>直接问我就行！</p>
+        <div class="zsc-tips">
+          <span data-q="你们几点开门？">营业时间</span>
+          <span data-q="推荐一下招牌菜">招牌菜</span>
+          <span data-q="能送到朝阳区吗">配送范围</span>
+          <span data-q="你能帮我写代码吗？">测试：客服不能答的问题</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="zsc-input-bar">
+      <div class="zsc-input-row">
+        <textarea class="zsc-input" id="zsc-input" placeholder="请问有什么可以帮您？（Enter 发送 / Shift+Enter 换行）" rows="2"></textarea>
+        <button class="zsc-send" id="zsc-send">发送</button>
+      </div>
+      <div class="zsc-hint">POST /api/chat · 当前 Provider: <span id="zsc-hint-provider">—</span></div>
+    </div>
+  </main>
+
+  <script>
+    /* 姓名：邹思成 | 学号：23001010601 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash */
+    const zsc_chat = document.getElementById('zsc-chat');
+    const zsc_input = document.getElementById('zsc-input');
+    const zsc_send = document.getElementById('zsc-send');
+    const zsc_clear = document.getElementById('zsc-clear');
+    const zsc_system = document.getElementById('zsc-system');
+    const zsc_provider = document.getElementById('zsc-provider');
+    const zsc_providerTag = document.getElementById('zsc-provider-tag');
+    const zsc_hintProvider = document.getElementById('zsc-hint-provider');
+
+    let zsc_welcome = document.getElementById('zsc-welcome');
+    let zsc_history = [];
+
+    function zsc_appendMsg(role, content, isError) {
+      if (zsc_welcome) { zsc_welcome.remove(); zsc_welcome = null; }
+      const div = document.createElement('div');
+      div.className = 'zsc-msg zsc-' + role + (isError ? ' zsc-error' : '');
+      div.innerHTML = '<div class="zsc-avatar">' + (role === 'user' ? '我' : '食') + '</div>'
+                   + '<div class="zsc-bubble"></div>';
+      div.querySelector('.zsc-bubble').textContent = content;
+      zsc_chat.appendChild(div);
+      zsc_chat.scrollTop = zsc_chat.scrollHeight;
+      return div;
+    }
+
+    function zsc_setThinking(on) {
+      if (on) {
+        const div = zsc_appendMsg('ai', '');
+        div.classList.add('zsc-thinking');
+        zsc_send.disabled = true; zsc_input.disabled = true;
+        return div;
+      } else {
+        zsc_send.disabled = false; zsc_input.disabled = false; zsc_input.focus();
+      }
+    }
+
+    async function zsc_sendMessage() {
+      const text = zsc_input.value.trim();
+      if (!text) return;
+      zsc_input.value = '';
+      zsc_appendMsg('user', text);
+      zsc_history.push({ role: 'user', content: text });
+      const thinkingEl = zsc_setThinking(true);
+
+      try {
+        const body = { messages: zsc_history.slice(), provider: zsc_provider.value };
+        const sys = zsc_system.value.trim();
+        if (sys) body.system = sys;
+        const res = await fetch('/api/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const json = await res.json();
+        thinkingEl.remove();
+        if (json.code === 0) {
+          const reply = json.data.wy_reply || '';
+          zsc_appendMsg('ai', reply);
+          zsc_history.push({ role: 'assistant', content: reply });
+          zsc_providerTag.textContent = 'PROVIDER: ' + (json.data.wy_provider || zsc_provider.value) + ' · ' + (json.data.wy_model || '');
+          console.log('[AI Chat] provider=' + json.data.wy_provider, 'model=' + json.data.wy_model, 'usage=', json.data.wy_usage);
+        } else {
+          zsc_appendMsg('ai', '⚠️ ' + (json.msg || '未知错误'), true);
+          console.error('[AI Chat]', json);
+        }
+      } catch (err) {
+        thinkingEl.remove();
+        zsc_appendMsg('ai', '⚠️ 请求失败：' + err.message + '（请确认后端 http://localhost:8601 已运行）', true);
+        console.error('[AI Chat]', err);
+      }
+      zsc_setThinking(false);
+    }
+
+    zsc_send.addEventListener('click', zsc_sendMessage);
+    zsc_input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); zsc_sendMessage(); }
+    });
+    zsc_clear.addEventListener('click', () => {
+      zsc_history = []; zsc_chat.innerHTML = '';
+      const welcome = document.createElement('div');
+      welcome.className = 'zsc-welcome';
+      welcome.innerHTML = '<div class="zsc-welcome-title">对话已清空 🧹</div><p>可以开始新的对话啦~</p>';
+      zsc_chat.appendChild(welcome);
+      zsc_input.focus();
+    });
+    zsc_chat.addEventListener('click', (e) => {
+      const span = e.target.closest('span[data-q]');
+      if (span) { zsc_input.value = span.dataset.q; zsc_sendMessage(); }
+    });
+
+    /** 初始化 provider 下拉框 */
+    async function zsc_initProviders() {
+      try {
+        const res = await fetch('/api/chat/providers');
+        const json = await res.json();
+        if (json.code === 0) {
+          const providers = json.data.wy_providers;
+          zsc_provider.innerHTML = providers.map((p) =>
+            '<option value="' + p.wy_id + '">' + p.wy_name + (p.wy_ready ? '' : ' (未配置Key)') + '</option>'
+          ).join('');
+          // 默认选第一个 ready 的
+          const firstReady = providers.find((p) => p.wy_ready) || providers[0];
+          if (firstReady) zsc_provider.value = firstReady.wy_id;
+        }
+      } catch (e) {
+        // 接口拿不到也不阻断，硬编码兜底
+        zsc_provider.innerHTML =
+          '<option value="siliconflow">SiliconFlow (DeepSeek-V4.1-Flash)</option>' +
+          '<option value="qiniu">七牛 AI (qiniu/conatus-free)</option>';
+      }
+      zsc_provider.addEventListener('change', () => {
+        zsc_hintProvider.textContent = zsc_provider.value;
+      });
+      zsc_hintProvider.textContent = zsc_provider.value;
+      zsc_providerTag.textContent = 'PROVIDER: ' + zsc_provider.value;
+    }
+    zsc_initProviders();
+    zsc_input.focus();
+  </script>
+</body>
+</html>

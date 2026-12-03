@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+  姓名：邹思成 | 学号：23001010601 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技图文 - 课程作业系统</title>
+  <link rel="stylesheet" href="css/wy_main.css">
+  <link rel="stylesheet" href="css/wy_gallery.css">
+</head>
+<body>
+  <div class="wy_page">
+    <header class="wy_header">
+      <p class="wy_header__eyebrow">TECH GALLERY</p>
+      <h1 class="wy_header__title">科技图文</h1>
+      <ul class="wy_meta">
+        <li class="wy_meta__item"><span class="wy_meta__label">姓名</span>邹思成</li>
+        <li class="wy_meta__item"><span class="wy_meta__label">学号</span>23001010601</li>
+      </ul>
+    </header>
+
+    <main class="wy_main">
+      <a class="wy_back" href="index.html">← 返回首页</a>
+
+      <section class="wy_api">
+        <p class="wy_api__label">后端接口地址</p>
+        <a class="wy_api__link" href="/api/gallery" target="_blank" rel="noopener">GET /api/gallery</a>
+        <p class="wy_api__hint">点击链接可在新窗口查看接口返回的 JSON 数据，数据来源为数据库表 wy_gallery</p>
+      </section>
+
+      <section class="wy_section">
+        <div class="wy_section__head">
+          <h2 class="wy_section__title">图文列表</h2>
+          <p id="wy_count" class="wy_section__desc">正在加载…</p>
+        </div>
+        <div id="wy_gallery_list" class="wy_gallery"></div>
+      </section>
+    </main>
+
+    <footer class="wy_footer">
+      <p>邹思成 · 23001010601 · Node.js + Express + MySQL</p>
+    </footer>
+  </div>
+
+  <script src="js/wy_gallery.js"></script>
+</body>
+</html>
